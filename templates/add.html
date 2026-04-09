@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow p-4">
+    <h4 class="mb-3">Add Student</h4>
+
+    <form method="POST" id="addForm" novalidate>
+
+        <!-- Name -->
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" id="name"
+                   class="form-control" required>
+            <div class="invalid-feedback">
+                Name must be at least 3 characters.
+            </div>
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" id="email"
+                   class="form-control" required>
+            <div class="invalid-feedback">
+                Please enter a valid email address.
+            </div>
+        </div>
+
+        <!-- Phone -->
+        <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" name="phone" id="phone"
+                   class="form-control" required>
+            <div class="invalid-feedback">
+                Phone must be exactly 10 digits.
+            </div>
+        </div>
+
+        <!-- Room -->
+        <div class="mb-3">
+            <label class="form-label">Room No</label>
+            <input type="text" name="room_no"
+                   class="form-control">
+        </div>
+
+        <!-- Fees -->
+        <div class="mb-3">
+            <label class="form-label">Fees</label>
+            <input type="number" name="fees" id="fees"
+                   class="form-control" required>
+            <div class="invalid-feedback">
+                Fees must be greater than 0.
+            </div>
+        </div>
+
+        <button class="btn btn-success">Save</button>
+        <a href="/" class="btn btn-secondary">Cancel</a>
+
+    </form>
+</div>
+
+<script>
+document.getElementById("addForm").addEventListener("submit", function(e) {
+
+    let valid = true;
+
+    let name = document.getElementById("name");
+    let email = document.getElementById("email");
+    let phone = document.getElementById("phone");
+    let fees = document.getElementById("fees");
+
+    // Name Validation
+    if (name.value.trim().length < 3) {
+        name.classList.add("is-invalid");
+        valid = false;
+    } else {
+        name.classList.remove("is-invalid");
+    }
+
+    // Email Validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.value.match(emailPattern)) {
+        email.classList.add("is-invalid");
+        valid = false;
+    } else {
+        email.classList.remove("is-invalid");
+    }
+
+    // Phone Validation
+    if (!/^\d{10}$/.test(phone.value)) {
+        phone.classList.add("is-invalid");
+        valid = false;
+    } else {
+        phone.classList.remove("is-invalid");
+    }
+
+    // Fees Validation
+    if (fees.value <= 0) {
+        fees.classList.add("is-invalid");
+        valid = false;
+    } else {
+        fees.classList.remove("is-invalid");
+    }
+
+    if (!valid) {
+        e.preventDefault();
+    }
+});
+</script>
+
+{% endblock %}
